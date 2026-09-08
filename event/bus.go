@@ -20,7 +20,7 @@ func NewBus() *Bus {
 }
 
 // Subscribe subscribes to event.
-func Subscribe[T any](bus *Bus, listener func(ev T)) {
+func (bus *Bus) Subscribe[T any](listener func(ev T)) {
 	bus.mu.Lock()
 	defer bus.mu.Unlock()
 
@@ -34,7 +34,7 @@ func Subscribe[T any](bus *Bus, listener func(ev T)) {
 }
 
 // Unsubscribe unsubscribes from event.
-func Unsubscribe[T any](bus *Bus, fn func(listener T)) {
+func (bus *Bus) Unsubscribe[T any](fn func(ev T)) {
 	bus.mu.Lock()
 	defer bus.mu.Unlock()
 
@@ -51,7 +51,7 @@ func Unsubscribe[T any](bus *Bus, fn func(listener T)) {
 }
 
 // Publish publishes event to the Bus.
-func Publish[T any](bus *Bus, event T) {
+func (bus *Bus) Publish[T any](event T) {
 	bus.mu.RLock()
 	eventType := reflect.TypeOf(event)
 	rawHandlers, exists := bus.handlers[eventType]
@@ -68,9 +68,21 @@ func Publish[T any](bus *Bus, event T) {
 	}
 }
 
+func Subscribe[T any](bus *Bus, listener func(ev T)) {
+	bus.Subscribe(listener)
+}
+
+func Unsubscribe[T any](bus *Bus, fn func(ev T)) {
+	bus.Unsubscribe(fn)
+}
+
+func Publish[T any](bus *Bus, event T) {
+	bus.Publish(event)
+}
+
 // PublishMultiple publishes to multiple buses.
 func PublishMultiple[T any](buses []*Bus, event T) {
 	for _, b := range buses {
-		Publish(b, event)
+		b.Publish(event)
 	}
 }

@@ -93,15 +93,28 @@ func (f *Frame) CloseAfterServer(closer io.Closer) {
 	f.closeAfterServer = append(f.closeAfterServer, closer)
 }
 
+// AddSystem adds system to the general storage and calls CloseAfterServer & Init.
+func (f *Frame) AddSystem[T System](system T) {
+	f.generalStorage.Set(system)
+	system.Init(f)
+	f.CloseAfterServer(system)
+}
+
+// GetSystem returns added System or nil.
+func (f *Frame) GetSystem[T System]() T {
+	var empty T
+	return f.generalStorage.GetOr(empty)
+}
+
 // Run setups and runs the server.
 func (f *Frame) Run() {
 	f.srv.Listen()
 	for pl := range f.srv.Accept() {
 		ev := event.PlayerJoinEvent{Player: pl}
 		if bus, ok := f.WorldBus(pl.Tx().World()); ok {
-			event.Publish(bus, ev)
+			bus.Publish(ev)
 		}
-		event.Publish(f.generalBus, ev)
+		f.generalBus.Publish(ev)
 		pl.Handle(newPlayerHandler(f))
 	}
 }

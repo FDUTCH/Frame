@@ -33,13 +33,13 @@ func GetPlayerValue[T any](pl *player.Player) (T, bool) {
 	if !ok {
 		return val, false
 	}
-	return storage.Get[T](h.storage)
+	return h.storage.Get[T]()
 }
 
 // SetPlayerValue ...
 func SetPlayerValue[T any](pl *player.Player, val T) {
 	h, ok := pl.Handler().(*playerHandler)
 	if ok {
-		storage.Set(h.storage, val)
+		h.storage.Set(val)
 	}
 }

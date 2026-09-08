@@ -248,7 +248,7 @@ func PublishToWorldBus[T any](pl *player.Player, h *PlayerHandler, event T) {
 	}
 	bus, ok := h.busProvider.WorldBus(pl.Tx().World())
 	if ok {
-		Publish(bus, event)
+		bus.Publish(event)
 	}
 }
 

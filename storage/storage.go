@@ -15,12 +15,12 @@ func NewStorage() *Storage {
 }
 
 // Set sets value.
-func Set[T any](s *Storage, val T) {
+func (s *Storage) Set[T any](val T) {
 	s.storage[reflect.TypeOf(val)] = val
 }
 
 // Get returns the value.
-func Get[T any](s *Storage) (T, bool) {
+func (s *Storage) Get[T any]() (T, bool) {
 	var val T
 	v, ok := s.storage[reflect.TypeOf((*T)(nil)).Elem()]
 	if !ok {
@@ -31,10 +31,22 @@ func Get[T any](s *Storage) (T, bool) {
 }
 
 // GetOr returns the value or a value 'or'.
-func GetOr[T any](s *Storage, or T) T {
-	val, ok := Get[T](s)
+func (s *Storage) GetOr[T any](or T) T {
+	val, ok := s.Get[T]()
 	if !ok {
 		return or
 	}
 	return val
+}
+
+func Set[T any](s *Storage, val T) {
+	s.Set(val)
+}
+
+func Get[T any](s *Storage) (T, bool) {
+	return s.Get[T]()
+}
+
+func GetOr[T any](s *Storage, or T) T {
+	return s.GetOr(or)
 }
