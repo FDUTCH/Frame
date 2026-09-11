@@ -1,6 +1,7 @@
-package event
+package events
 
 import (
+	"github.com/FDUTCH/go-event/event"
 	"github.com/df-mc/dragonfly/server/block/cube"
 	"github.com/df-mc/dragonfly/server/world"
 	"github.com/go-gl/mathgl/mgl64"
@@ -100,10 +101,10 @@ var _ world.Handler = (*WorldHandler)(nil)
 
 // WorldHandler publishes all events to the internal buses.
 type WorldHandler struct {
-	buses []*Bus
+	buses []*event.Bus
 }
 
-func NewWorldHandler(buses ...*Bus) *WorldHandler {
+func NewWorldHandler(buses ...*event.Bus) *WorldHandler {
 	return &WorldHandler{buses: buses}
 }
 

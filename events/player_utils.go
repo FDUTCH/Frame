@@ -1,4 +1,4 @@
-package event
+package events
 
 func CancelChat(ev PlayerChatEvent) {
 	ev.Ctx.Cancel()

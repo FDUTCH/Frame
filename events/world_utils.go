@@ -1,4 +1,4 @@
-package event
+package events
 
 func CancelExplosions(ev ExplosionEvent) {
 	ev.Ctx.Cancel()

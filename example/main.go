@@ -4,7 +4,7 @@ import (
 	"log/slog"
 
 	Frame "github.com/FDUTCH/Frame"
-	"github.com/FDUTCH/Frame/event"
+	"github.com/FDUTCH/Frame/events"
 	"github.com/df-mc/dragonfly/server"
 )
 
@@ -13,8 +13,8 @@ func main() {
 	f := Frame.NewFrame(cfg)
 	f.CloseOnProgramEnd()
 	defer f.Close()
-	f.GeneralBus().Subscribe(event.CancelExplosions)
-	f.GeneralBus().Subscribe(func(ev event.PlayerJoinEvent) {
+	f.GeneralBus().Subscribe(events.CancelExplosions)
+	f.GeneralBus().Subscribe(func(ev events.PlayerJoinEvent) {
 		ev.Player.Message("Hi!")
 	})
 

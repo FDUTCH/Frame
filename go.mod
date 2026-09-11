@@ -3,6 +3,7 @@ module github.com/FDUTCH/Frame
 go 1.27.0
 
 require (
+	github.com/FDUTCH/go-event v0.0.0-20260911082806-4cfd2e8ef39d
 	github.com/df-mc/dragonfly v0.11.4
 	github.com/go-gl/mathgl v1.2.0
 	golang.org/x/text v0.34.0
@@ -11,10 +12,11 @@ require (
 require (
 	github.com/brentp/intintmap v0.0.0-20251106190759-56907b1f8479 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/coder/websocket v1.8.14 // indirect
 	github.com/coreos/go-oidc/v3 v3.17.0 // indirect
 	github.com/df-mc/go-nethernet v1.0.20 // indirect
-	github.com/df-mc/go-playfab v1.0.0 // indirect
-	github.com/df-mc/go-xsapi v1.0.1 // indirect
+	github.com/df-mc/go-playfab/v2 v2.0.2 // indirect
+	github.com/df-mc/go-xsapi/v2 v2.0.3 // indirect
 	github.com/df-mc/goleveldb v1.1.9 // indirect
 	github.com/df-mc/jsonc v1.0.5 // indirect
 	github.com/df-mc/worldupgrader v1.0.21 // indirect
@@ -36,7 +38,7 @@ require (
 	github.com/pion/srtp/v3 v3.0.12 // indirect
 	github.com/pion/stun/v3 v3.1.6 // indirect
 	github.com/pion/transport/v4 v4.0.2 // indirect
-	github.com/pion/turn/v4 v4.1.4 // indirect
+	github.com/pion/turn/v5 v5.0.10 // indirect
 	github.com/pion/webrtc/v4 v4.2.16-0.20260627075746-7a223a6f4d4f // indirect
 	github.com/sandertv/go-raknet v1.15.2-0.20260705184311-0d1fd09e2cf6 // indirect
 	github.com/sandertv/gophertunnel v1.61.0 // indirect

@@ -1,20 +1,20 @@
 package Frame
 
 import (
-	"github.com/FDUTCH/Frame/event"
-	"github.com/FDUTCH/Frame/storage"
+	"github.com/FDUTCH/Frame/events"
+	"github.com/FDUTCH/go-event/storage"
 	"github.com/df-mc/dragonfly/server/player"
 )
 
 // playerHandler stores frame instance inside player's handler.
 type playerHandler struct {
-	*event.PlayerHandler
+	*events.PlayerHandler
 	f       *Frame
 	storage *storage.Storage
 }
 
 func newPlayerHandler(f *Frame) *playerHandler {
-	return &playerHandler{PlayerHandler: event.NewPlayerHandler(f, f.generalBus), f: f, storage: storage.NewStorage()}
+	return &playerHandler{PlayerHandler: events.NewPlayerHandler(f, f.generalBus), f: f, storage: storage.NewStorage()}
 }
 
 // FromPlayer returns Frame instance from player.

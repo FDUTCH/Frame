@@ -9,8 +9,9 @@ import (
 	"sync"
 	"syscall"
 
-	"github.com/FDUTCH/Frame/event"
-	"github.com/FDUTCH/Frame/storage"
+	"github.com/FDUTCH/Frame/events"
+	"github.com/FDUTCH/go-event/event"
+	"github.com/FDUTCH/go-event/storage"
 	"github.com/df-mc/dragonfly/server"
 	"github.com/df-mc/dragonfly/server/world"
 )
@@ -56,7 +57,7 @@ func (f *Frame) GeneralBus() *event.Bus {
 // Added world receives it's onw *event.Bus, and new world.Handler is set.
 func (f *Frame) AddWorld(w *world.World) *event.Bus {
 	ownBus := event.NewBus()
-	w.Handle(event.NewWorldHandler(ownBus, f.generalBus))
+	w.Handle(events.NewWorldHandler(ownBus, f.generalBus))
 	f.worlds.Store(w, ownBus)
 	return ownBus
 }
@@ -110,7 +111,7 @@ func (f *Frame) GetSystem[T System]() T {
 func (f *Frame) Run() {
 	f.srv.Listen()
 	for pl := range f.srv.Accept() {
-		ev := event.PlayerJoinEvent{Player: pl}
+		ev := events.PlayerJoinEvent{Player: pl}
 		if bus, ok := f.WorldBus(pl.Tx().World()); ok {
 			bus.Publish(ev)
 		}

@@ -1,9 +1,10 @@
-package event
+package events
 
 import (
 	"net"
 	"time"
 
+	"github.com/FDUTCH/go-event/event"
 	"github.com/df-mc/dragonfly/server/block/cube"
 	"github.com/df-mc/dragonfly/server/cmd"
 	"github.com/df-mc/dragonfly/server/item"
@@ -234,11 +235,11 @@ var _ player.Handler = (*PlayerHandler)(nil)
 
 // PlayerHandler publishes all events to the internal buses.
 type PlayerHandler struct {
-	buses       []*Bus
+	buses       []*event.Bus
 	busProvider WorldBusProvider
 }
 
-func NewPlayerHandler(busProvider WorldBusProvider, buses ...*Bus) *PlayerHandler {
+func NewPlayerHandler(busProvider WorldBusProvider, buses ...*event.Bus) *PlayerHandler {
 	return &PlayerHandler{buses: buses, busProvider: busProvider}
 }
 
