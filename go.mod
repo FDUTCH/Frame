@@ -3,7 +3,7 @@ module github.com/FDUTCH/Frame
 go 1.27.0
 
 require (
-	github.com/FDUTCH/go-event v0.0.0-20261126025953-3b90e409eb0c
+	github.com/FDUTCH/go-event v0.0.0-20261216164316-a560121a7431
 	github.com/df-mc/dragonfly v0.11.6
 	github.com/go-gl/mathgl v1.2.0
 	golang.org/x/text v0.44.0
